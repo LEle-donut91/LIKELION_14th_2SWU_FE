@@ -17,11 +17,11 @@ import {
  * 서버 데이터 자체를 수정하지 않고 새로운 객체를 만든다.
  */
 const toInformationItem = (item) => {
-  // 수정된 항목에만 ", 9/20 갱신" 같은 글자를 붙인다.
+  // 수정된 항목에만 ", 갱신 9/20" 같은 글자를 붙인다.
   // updatedAt이 있어도 updated가 false라면 아무 글자도 붙이지 않는다.
   const updatedText =
     item.updated && item.updatedAt
-      ? `, ${formatMonthDay(item.updatedAt)} 갱신`
+      ? `, 갱신 ${formatMonthDay(item.updatedAt)}`
       : "";
   const value = getSafetyCardInfoValue(item.informationValue);
   const suffix = {
