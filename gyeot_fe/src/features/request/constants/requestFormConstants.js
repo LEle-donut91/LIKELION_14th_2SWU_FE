@@ -19,6 +19,11 @@ export const HELP_TYPE_LABELS = {
 // -> ["HOSPITAL", "MEAL", "GROCERY", "PET_CARE", "CHECK_IN", "OTHER"]
 export const HELP_TYPE_OPTIONS = Object.keys(HELP_TYPE_LABELS);
 
+// 공유 정보 시트 설명에 사용하는 문구
+export const INFORMATION_SHEET_DESCRIPTION_TEXT = {
+  PET: "반려동물 정보",
+};
+
 // 요청 작성 Form 필드 키
 export const REQUEST_FORM_FIELD_KEY = {
   SITUATION_ID: "situationId",
