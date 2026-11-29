@@ -36,6 +36,9 @@ export const getEditFormService = (response = {}) => {
       startDateTime: toDateTimeInput(draft?.startsAt),
       endDateTime: toDateTimeInput(draft?.endsAt),
       location: draft?.place ?? null,
+      informationIds: isEditing
+        ? (draft?.informations ?? []).map((item) => item.informationId)
+        : undefined,
     },
   };
 };
@@ -52,10 +55,12 @@ export const getEditCheckService = (
   const draft = isEditing ? raw.latestProposal.after : raw;
   const informationItems = flattenInformationItems(informationOptions);
 
-  // 변경 전 Card의 "정보" 항목: 수정안 여부와 관계없이 선택지 API의 기존 공개 항목을 표시한다.
-  const beforeInformations = informationItems
-    .filter((item) => item.selected)
-    .map((item) => ({ name: item.typeName }));
+  // 대기 중인 수정안이 있으면 수정안의 공개 정보, 없으면 선택지 API의 기존 선택을 표시한다.
+  const beforeInformations = isEditing
+    ? (draft?.informations ?? [])
+    : informationItems
+        .filter((item) => item.selected)
+        .map((item) => ({ name: item.typeName }));
   
   const start = toDateFromInput(requestForm.startDateTime);
   const end = toDateFromInput(requestForm.endDateTime);
