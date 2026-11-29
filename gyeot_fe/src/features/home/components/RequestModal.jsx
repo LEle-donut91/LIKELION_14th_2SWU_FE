@@ -54,7 +54,9 @@ function RequestModal({
         {/* [좌측] 사용자 프로필 */}
         <article className={styles.profile}>
           <div className={styles.userImg} />
-          <span className="typoCaptionMedium">{modalItem.userName}</span>
+          <span className={`${styles.userName} typoCaptionMedium`}>
+            {modalItem.userName}
+          </span>
         </article>
 
         {/* [우측] 응답 내용 텍스트 Container*/}
