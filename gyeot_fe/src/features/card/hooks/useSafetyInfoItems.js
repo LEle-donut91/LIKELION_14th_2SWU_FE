@@ -1,6 +1,5 @@
 import { useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useSearchParams } from "react-router-dom";
 import {
   deleteSafetyInfoApi,
   getSafetyInfoItemsApi,
@@ -12,7 +11,6 @@ import {
   toSafetyInfoRequest,
 } from "@/features/card/services/safetyInfoService";
 import { CARD_QUERY_KEYS } from "@/features/card/constants/cardQueryKeys";
-import { SAFETY_INFO_MOCK_FAIL_QUERY_KEY } from "@/features/card/mocks/safetyInfoMockData";
 import { INFO_SHARE_ERROR_CODE } from "@/shared/constants/errorCodeConstants";
 import { getErrorCode, getErrorMessage } from "@/shared/utils/apiError";
 
@@ -24,13 +22,12 @@ const RELOAD_ERROR_CODE_LIST = [
 
 /**
  * [C-02 · C-04 · C-05] 안심카드 분류별 항목 조회 · 작성 · 수정 · 삭제 Hook
- * - 조회: 분류별 항목 조회 → 페이지 설정 key별 항목 목록 (기존 화면 mock과 같은 형태)
+ * - 조회: 분류별 항목 조회 → 페이지 설정 key별 항목 목록
  *   예: { disease: [{ id, name, diagnosedYear, updatedAt }], medicine: [...] }
  * - 저장: 항목이 없으면 작성(POST), 있으면 수정(PATCH) / 값이 그대로면 요청 없이 완료 처리
  * - 성공: 서버 message 안내 + 안심카드 전체 key 무효화 (목록 + C-00 갱신일)
  *         다시 불러오기가 끝난 뒤 호출한 쪽의 onSuccess 실행 (편집 화면을 닫을 때 이전 값이 보이지 않도록)
  * - 실패: 에러 문구 안내, 404·409면 목록을 다시 불러옴
- * - 테스트: ?mockFail=true면 목업에서 작성 409 / 수정·삭제 404 응답 (USE_MOCK일 때만)
  * - C-01(useBasicInfo)과 같은 규칙. C-01은 화면 구성(생년월일·혈액형 전용 입력)이 달라 별도 Hook 사용
  *
  * @param {string}   category        분류 (SAFETY_INFO_CATEGORY 값)
@@ -40,10 +37,6 @@ const RELOAD_ERROR_CODE_LIST = [
  */
 export const useSafetyInfoItems = ({ category, typeConfigList, onMessage }) => {
   const queryClient = useQueryClient();
-
-  // 테스트용 쿼리 (?mockFail=true) - 실제 API 연동 시에는 무시됨
-  const [searchParams] = useSearchParams();
-  const shouldMockFail = searchParams.get(SAFETY_INFO_MOCK_FAIL_QUERY_KEY) === "true";
 
   // 응답 → 페이지 설정 key별 목록 (설정 목록이 같으면 같은 함수 유지)
   const selectInfoByKey = useCallback(
@@ -108,14 +101,11 @@ export const useSafetyInfoItems = ({ category, typeConfigList, onMessage }) => {
     const request = toSafetyInfoRequest(config, draft);
 
     if (item) {
-      updateMutation.mutate({ informationId: item.id, ...request, shouldMockFail }, callbacks);
+      updateMutation.mutate({ informationId: item.id, ...request }, callbacks);
       return;
     }
 
-    createMutation.mutate(
-      { informationType: config.informationType, ...request, shouldMockFail },
-      callbacks,
-    );
+    createMutation.mutate({ informationType: config.informationType, ...request }, callbacks);
   };
 
   /**
@@ -130,7 +120,7 @@ export const useSafetyInfoItems = ({ category, typeConfigList, onMessage }) => {
       return;
     }
 
-    deleteMutation.mutate({ informationId: item.id, shouldMockFail }, callbacks);
+    deleteMutation.mutate({ informationId: item.id }, callbacks);
   };
 
   return {

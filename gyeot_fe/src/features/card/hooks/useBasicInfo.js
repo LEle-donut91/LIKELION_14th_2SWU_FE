@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useSearchParams } from "react-router-dom";
 import {
   deleteSafetyInfoApi,
   getSafetyInfoItemsApi,
@@ -12,7 +11,6 @@ import {
   BASIC_INFO_ITEM_LIST,
   SAFETY_INFO_CATEGORY,
 } from "@/features/card/constants/cardConstants";
-import { SAFETY_INFO_MOCK_FAIL_QUERY_KEY } from "@/features/card/mocks/safetyInfoMockData";
 import { INFO_SHARE_ERROR_CODE } from "@/shared/constants/errorCodeConstants";
 import { getErrorCode, getErrorMessage } from "@/shared/utils/apiError";
 
@@ -29,16 +27,11 @@ const RELOAD_ERROR_CODE_LIST = [
  * - 성공: 서버 message 안내 + 안심카드 전체 key 무효화 (C-01 목록 + C-00 갱신일)
  *         다시 불러오기가 끝난 뒤 호출한 쪽의 onSuccess 실행 (편집 화면을 닫을 때 이전 값이 보이지 않도록)
  * - 실패: 에러 문구 안내, 404·409면 목록을 다시 불러옴 (이후 저장은 최신 데이터 기준으로 작성/수정 결정)
- * - 테스트: ?mockFail=true면 목업에서 작성 409 / 수정·삭제 404 응답 (USE_MOCK일 때만)
  *
  * @param {Function} onMessage 성공·실패 안내 문구를 전달받는 함수 (토스트)
  */
 export const useBasicInfo = ({ onMessage } = {}) => {
   const queryClient = useQueryClient();
-
-  // 테스트용 쿼리 (?mockFail=true) - 실제 API 연동 시에는 무시됨
-  const [searchParams] = useSearchParams();
-  const shouldMockFail = searchParams.get(SAFETY_INFO_MOCK_FAIL_QUERY_KEY) === "true";
 
   const {
     data: basicInfo,
@@ -95,17 +88,14 @@ export const useBasicInfo = ({ onMessage } = {}) => {
 
     if (item) {
       updateMutation.mutate(
-        { informationId: item.informationId, title: null, informationValue: value, shouldMockFail },
+        { informationId: item.informationId, title: null, informationValue: value },
         callbacks,
       );
       return;
     }
 
     const { informationType } = BASIC_INFO_ITEM_LIST.find((listItem) => listItem.key === key);
-    createMutation.mutate(
-      { informationType, title: null, informationValue: value, shouldMockFail },
-      callbacks,
-    );
+    createMutation.mutate({ informationType, title: null, informationValue: value }, callbacks);
   };
 
   /**
@@ -123,7 +113,7 @@ export const useBasicInfo = ({ onMessage } = {}) => {
       return;
     }
 
-    deleteMutation.mutate({ informationId: item.informationId, shouldMockFail }, callbacks);
+    deleteMutation.mutate({ informationId: item.informationId }, callbacks);
   };
 
   return {
