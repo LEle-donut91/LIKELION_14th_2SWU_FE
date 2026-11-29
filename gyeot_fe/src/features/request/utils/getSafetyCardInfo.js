@@ -2,6 +2,7 @@ import {
   INFORMATION_CATEGORY,
   INFORMATION_TYPE,
 } from "@/features/request/constants/enumConstants";
+import { INFORMATION_SHEET_DESCRIPTION_TEXT } from "@/features/request/constants/requestFormConstants";
 import {
   RECEIVED_INFO_TITLE_RULE,
   RECEIVED_INFO_TITLE_RULE_BY_TYPE,
@@ -76,7 +77,7 @@ export const getCategoryDescription = (items, category) => {
   const names = [...new Set(items.map((item) =>
     category === INFORMATION_CATEGORY.LIFE &&
     item.informationType === INFORMATION_TYPE.PET
-      ? "반려동물 정보"
+      ? INFORMATION_SHEET_DESCRIPTION_TEXT.PET
       : item.typeName,
   ))].join(", ");
   if (!names) return "";
