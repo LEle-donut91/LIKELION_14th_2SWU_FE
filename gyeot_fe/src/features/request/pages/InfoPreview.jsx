@@ -97,7 +97,7 @@ function InfoPreview() {
     selectedIds,
     isSensitiveIncluded,
     isDefaultChecked,
-    dueDate,
+    deadline,
   } = useMemo(
     () => getInformationOptionsService(informationOptions, requestForm),
     [informationOptions, requestForm],
@@ -167,7 +167,7 @@ function InfoPreview() {
         <DueDateState
           isResponse={false}
           title="접근 기한"
-          dueDate={`~ ${dueDate}`}
+          dueDate={`~ ${deadline}`}
         />
 
         <div className={styles.sectionGroup}>
@@ -233,7 +233,7 @@ function InfoPreview() {
           <>
             민감 정보가 포함되어 있어요.
             <br />
-            {userName}님에게 {dueDate}까지 정보를 공유할까요?
+            {userName}님에게 {deadline}까지 정보를 공유할까요?
           </>
         }
         cancelTxt="취소"
