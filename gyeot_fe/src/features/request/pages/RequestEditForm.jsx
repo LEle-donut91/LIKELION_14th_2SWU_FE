@@ -121,11 +121,12 @@ function RequestEditForm() {
   });
 
   // API 응답 데이터 (정제된 형태)
-  const { userName, dueDate, initialRequestForm } = detail ?? {};
+  const { userName, initialRequestForm } = detail ?? {};
   const {
     categories = [],
     selectedIds = [],
     isSensitiveIncluded = false,
+    deadline = "",
   } = informationOptions ?? {};
   // GET 요청 로딩중 상태
   const isLoading =
@@ -365,7 +366,7 @@ function RequestEditForm() {
           <>
             민감 정보가 포함되어 있어요.
             <br />
-            {userName}님에게 {dueDate}까지 정보를 공유할까요?
+            {userName}님에게 {deadline}까지 정보를 공유할까요?
           </>
         }
         cancelTxt="취소"

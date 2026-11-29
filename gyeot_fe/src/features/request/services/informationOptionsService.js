@@ -1,7 +1,5 @@
-import { MS_PER_MINUTE } from "@/features/request/constants/timeConstants";
 import { INFORMATION_TYPE } from "@/features/request/constants/enumConstants";
 import { formatMonthDay, formatShortDateTime } from "@/shared/utils/dateFormat";
-import { toMinutes } from "@/features/request/utils/dueDateFormat";
 import { toDateFromInput } from "@/features/request/utils/dateTimeFormat";
 import {
   getCategoryDescription,
@@ -77,12 +75,8 @@ export const getInformationOptionsService = (raw, requestForm) => {
   // []는 "아무것도 선택하지 않음"이므로 기본값으로 바꾸면 안 된다.
   const selectedIds = requestForm.informationIds;
 
-  // 입력된 응답 기한 값이 null이면 "시작 시간까지"라는 의미이므로
-  // 1) 조건 충족 시 -> 접근 기한에 "시작 시간" 값 표시
-  // 2) 조건 불충족 시 -> 접근 기한에 "현재 시간 + 응답 기한" 값 표시
-  const deadline = requestForm.dueDate === null
-    ? toDateFromInput(requestForm.startDateTime)
-    : new Date(Date.now() + toMinutes(requestForm.dueDate) * MS_PER_MINUTE);
+  // 공개 정보의 접근 기한은 요청 종료 시각과 동일하다.
+  const deadline = toDateFromInput(requestForm.endDateTime);
 
   return {
     ...informationOptions, // ...은 객체 안의 속성들을 여기로 펼쳐 넣는다.
@@ -96,6 +90,6 @@ export const getInformationOptionsService = (raw, requestForm) => {
     ),
 
     // 6. 접근 기한
-    dueDate: deadline ? formatShortDateTime(deadline) : "",
+    deadline: deadline ? formatShortDateTime(deadline) : "",
   };
 };
