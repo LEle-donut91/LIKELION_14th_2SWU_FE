@@ -2,7 +2,6 @@ import styles from "@/App.module.css";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import ErrorBoundary from "@/shared/components/ErrorBoundary";
 import ErrorFallback from "@/shared/components/ErrorFallback";
-import Test from "@/features/test/pages/Test";
 
 // 나의 사람 및 보호자
 import Start from "@/features/relation/pages/Start";
@@ -62,8 +61,6 @@ function App() {
         >
           <BrowserRouter>
             <Routes>
-              {/* CSS 변수 테스트 */}
-              <Route path="/test" element={<Test />} />
 
               {/* 나의 사람 및 보호자 */}
               <Route path="/" element={<Start />} />  {/* A-01 */}
