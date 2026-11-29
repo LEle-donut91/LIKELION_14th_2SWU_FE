@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useSearchParams } from "react-router-dom";
 import {
   getSharingsApi,
   postSharingReallowApi,
@@ -10,10 +9,6 @@ import { getSharingsService } from "@/features/card/services/sharingService";
 import { CARD_QUERY_KEYS } from "@/features/card/constants/cardQueryKeys";
 // 홈 상단 '공유중' 건수도 바뀌므로 홈 조회 key를 함께 무효화 (API_CONVENTIONS 5-2, card → home 의존)
 import { HOME_QUERY_KEYS } from "@/features/home/constants/homeQueryKeys";
-import {
-  SHARING_MOCK_FAIL_QUERY_KEY,
-  SHARING_MOCK_QUERY_KEY,
-} from "@/features/card/mocks/cardMockData";
 import { INFO_SHARE_ERROR_CODE } from "@/shared/constants/errorCodeConstants";
 import { getErrorCode, getErrorMessage } from "@/shared/utils/apiError";
 
@@ -32,7 +27,6 @@ const RELOAD_ERROR_CODE_LIST = [
  * - 철회 / 다시 허용 실패: 에러 문구 안내(onActionError), 404·409면 목록을 다시 불러옴
  *   (화면을 열어 둔 사이 요청이 끝나 서버에서 사라진 카드도 이때 정리됨)
  * - 처리 중(pendingId)에는 다른 카드의 버튼도 받지 않음
- * - 테스트: ?mock=empty·revokedOnly(시나리오), ?mockFail=true(철회 404 / 다시 허용 409) - USE_MOCK일 때만
  *
  * @param {number}   userId           받는 사람 ID (R-02-01처럼 한 사람 기준으로 볼 때만 전달)
  * @param {Function} onActionSuccess  성공 시 실행할 동작 (서버 message 전달, message가 없으면 호출하지 않음)
@@ -40,11 +34,6 @@ const RELOAD_ERROR_CODE_LIST = [
  */
 export const useSharingList = ({ userId, onActionSuccess, onActionError } = {}) => {
   const queryClient = useQueryClient();
-
-  // 테스트용 쿼리 (?mock=empty, ?mockFail=true) - 실제 API 연동 시에는 무시됨
-  const [searchParams] = useSearchParams();
-  const mockScenario = searchParams.get(SHARING_MOCK_QUERY_KEY) ?? undefined;
-  const shouldMockFail = searchParams.get(SHARING_MOCK_FAIL_QUERY_KEY) === "true";
 
   // 처리 중 여부 (상태 반영 전에 들어오는 연속 클릭까지 막기 위해 ref로도 관리)
   const pendingIdRef = useRef(null);
@@ -56,7 +45,7 @@ export const useSharingList = ({ userId, onActionSuccess, onActionError } = {}) 
     error,
   } = useQuery({
     queryKey: CARD_QUERY_KEYS.sharings(userId ?? null),
-    queryFn: () => getSharingsApi({ userId, mockScenario }),
+    queryFn: () => getSharingsApi({ userId }),
     select: getSharingsService,
   });
 
@@ -100,7 +89,7 @@ export const useSharingList = ({ userId, onActionSuccess, onActionError } = {}) 
   const runAction = (mutation, assignmentId) => {
     if (pendingIdRef.current !== null) return;
     pendingIdRef.current = assignmentId;
-    mutation.mutate({ assignmentId, mockScenario, shouldMockFail });
+    mutation.mutate({ assignmentId });
   };
 
   // [직접 철회] → 다시 불러온 목록에서 철회됨 카드로 표시, canReallow에 따라 [다시 허용] 표시

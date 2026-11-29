@@ -1,6 +1,5 @@
 import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useSearchParams } from "react-router-dom";
 import {
   getEmergencyContactsApi,
   patchEmergencyContactsOrderApi,
@@ -11,10 +10,6 @@ import {
   CONTACT_ORDER_TOAST_MESSAGE,
   CONTACT_RELATIONSHIP_TYPE,
 } from "@/features/card/constants/cardConstants";
-import {
-  CONTACT_MOCK_FAIL_QUERY_KEY,
-  CONTACT_MOCK_QUERY_KEY,
-} from "@/features/card/mocks/cardMockData";
 import { AUTH_ERROR_CODE } from "@/shared/constants/errorCodeConstants";
 import { getErrorCode } from "@/shared/utils/apiError";
 
@@ -44,17 +39,11 @@ const isSameOrder = (order, otherOrder) =>
  *   - 409 CONTACT_ORDER_CHANGED: ORDER_CHANGED 안내 + 임시 순서를 버리고 최신 목록으로 갱신
  *   - 그 외 실패(400 등): SAVE_FAILED 안내 + 임시 순서를 버림 (마지막 저장 순서로 되돌림)
  * - 저장 중(isSaving)에는 다음 드래그를 받지 않음
- * - 테스트: ?mock=empty 등(시나리오), ?mockFail=true(400) / changed(409) - USE_MOCK일 때만
  *
  * @param {Function} onMessage 저장 결과 안내 문구를 전달받는 함수 (토스트)
  */
 export const useContactOrder = ({ onMessage } = {}) => {
   const queryClient = useQueryClient();
-
-  // 테스트용 쿼리 - 실제 API 연동 시에는 무시됨
-  const [searchParams] = useSearchParams();
-  const mockScenario = searchParams.get(CONTACT_MOCK_QUERY_KEY) ?? undefined;
-  const mockFail = searchParams.get(CONTACT_MOCK_FAIL_QUERY_KEY) ?? undefined;
 
   const {
     data: savedOrder = EMPTY_ORDER,
@@ -62,7 +51,7 @@ export const useContactOrder = ({ onMessage } = {}) => {
     isError: hasError,
   } = useQuery({
     queryKey: CARD_QUERY_KEYS.contacts(),
-    queryFn: () => getEmergencyContactsApi({ mockScenario }),
+    queryFn: getEmergencyContactsApi,
     select: getEmergencyContactsService,
   });
 
@@ -132,8 +121,6 @@ export const useContactOrder = ({ onMessage } = {}) => {
     saveOrder({
       guardianUserIds: order.guardians.map((contact) => contact.userId),
       emergencyContactUserIds: order.myPeople.map((contact) => contact.userId),
-      mockScenario,
-      mockFail,
     });
   };
 
