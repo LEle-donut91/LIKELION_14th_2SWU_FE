@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   getNoAssigneeNoticesApi,
   postNoAssigneeNoticeDismissApi,
@@ -8,10 +8,6 @@ import {
 import { getNoAssigneeNoticesService } from "@/features/home/services/noAssigneeNoticeService";
 import { HOME_QUERY_KEYS } from "@/features/home/constants/homeQueryKeys";
 import { HOME_NAVIGATION_PATH } from "@/features/home/constants/homeConstants";
-import {
-  NOTICE_MOCK_FAIL_QUERY_KEY,
-  NOTICE_MOCK_QUERY_KEY,
-} from "@/features/home/mocks/noAssigneeNoticeMockData";
 import { getErrorMessage } from "@/shared/utils/apiError";
 
 // 이번 홈 진입에서 처리한 안내를 구분하는 key
@@ -28,7 +24,6 @@ const toNoticeKey = (item) => `${item.id}:${item.state}`;
  * - 닫기 실패: 에러 문구 안내(onDismissError). 다음 모달로는 그대로 넘어가고,
  *   서버에 기록되지 않았으므로 다음 홈 진입 때 다시 뜸
  * - '1/3' 표시: 처리한 안내를 목록에서 빼고 계산 → 무효화로 다시 조회해 목록이 줄어도 번호가 밀리지 않음
- * - 테스트: ?noticeMock=none·single·multi·all, ?noticeMockFail=true(닫기 404) - USE_MOCK일 때만
  *
  * @param {Function} onDismissError 닫기 실패 시 실행할 동작 (에러 문구 전달)
  * @returns {{
@@ -43,18 +38,12 @@ export const useNoAssigneeNotice = ({ onDismissError } = {}) => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
 
-  // 테스트용 쿼리 (?noticeMock=..., ?noticeMockFail=true) - 실제 API 연동 시에는 무시됨
-  const [searchParams] = useSearchParams();
-  const mockScenario = searchParams.get(NOTICE_MOCK_QUERY_KEY) ?? undefined;
-  const shouldMockFail = searchParams.get(NOTICE_MOCK_FAIL_QUERY_KEY) === "true";
-
   // 이번 홈 진입에서 닫은 안내 key 목록 (홈을 벗어났다 오면 초기화)
   const [handledKeyList, setHandledKeyList] = useState([]);
 
   const { data: notices = [] } = useQuery({
-    // 시나리오를 바꾸면 다시 조회되도록 key 뒤에 붙임 (앞부분으로 무효화 가능)
-    queryKey: [...HOME_QUERY_KEYS.noAssigneeNotices(), { mockScenario }],
-    queryFn: () => getNoAssigneeNoticesApi({ mockScenario }),
+    queryKey: HOME_QUERY_KEYS.noAssigneeNotices(),
+    queryFn: getNoAssigneeNoticesApi,
     select: getNoAssigneeNoticesService,
   });
 
@@ -78,8 +67,6 @@ export const useNoAssigneeNotice = ({ onDismissError } = {}) => {
     dismissNotice({
       requestId: item.id,
       reason: item.state,
-      mockScenario,
-      shouldMockFail,
     });
 
   // [닫기] → 다음 모달 (마지막이면 모달 닫힘)
