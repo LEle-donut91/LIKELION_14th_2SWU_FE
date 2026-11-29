@@ -1,5 +1,8 @@
 import RequestItem from "@/features/home/components/RequestItem";
-import { REQUEST_TAG_TEXT } from "@/features/home/constants/homeConstants";
+import {
+  EMPTY_NAME_TEXT,
+  REQUEST_TAG_TEXT,
+} from "@/features/home/constants/homeConstants";
 import {
   formatDateTime,
   getRemainingText,
@@ -35,7 +38,7 @@ function ReceivedRequestItem({ request, onClick }) {
 
   return (
     <RequestItem
-      profile={{ name: requesterName }}
+      profile={{ name: requesterName ?? EMPTY_NAME_TEXT }}
       title={`${typeName} 요청`}
       tagTextList={[
         getDeadlineTagText(deadline),
