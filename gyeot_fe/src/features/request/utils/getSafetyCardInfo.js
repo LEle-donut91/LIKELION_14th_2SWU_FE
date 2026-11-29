@@ -1,4 +1,7 @@
-import { INFORMATION_CATEGORY } from "@/features/request/constants/enumConstants";
+import {
+  INFORMATION_CATEGORY,
+  INFORMATION_TYPE,
+} from "@/features/request/constants/enumConstants";
 import {
   RECEIVED_INFO_TITLE_RULE,
   RECEIVED_INFO_TITLE_RULE_BY_TYPE,
@@ -70,7 +73,12 @@ export const getCategoryDescription = (items, category) => {
     return "기타 정보가 포함되어 있어요.";
   }
 
-  const names = [...new Set(items.map((item) => item.typeName))].join(", ");
+  const names = [...new Set(items.map((item) =>
+    category === INFORMATION_CATEGORY.LIFE &&
+    item.informationType === INFORMATION_TYPE.PET
+      ? "반려동물 정보"
+      : item.typeName,
+  ))].join(", ");
   if (!names) return "";
 
   // 한글 음절은 28개 종성 단위로 반복되며, 나머지가 0이면 받침이 없다.
