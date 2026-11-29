@@ -79,10 +79,18 @@
 
 .resContainer {
   flex: 1;
+  min-width: 0; /* 오른쪽 영역이 카드 폭을 넘지 않도록 */
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 6px;
+}
+
+/* 시간 · 장소: flex 대신 글 흐름으로 이어서 표시 (길면 다음 줄로 이어짐) */
+.resSubTxt {
+  color: var(--color-gray-700);
+  word-break: keep-all; /* 한글 단어 중간에서 끊지 않음 */
+  overflow-wrap: anywhere; /* 띄어쓰기 없는 긴 장소명은 폭 끝에서 줄바꿈 */
 }
 
 .resMainTxt {
@@ -104,16 +112,17 @@
   color: var(--color-base-000);
 }
 
-.resSubTxt {
-  display: flex;
-  align-items: center;
-  color: var(--color-gray-700);
+/* 시간은 한 덩어리로 유지 ("12/3 09:00"이 쪼개지지 않도록) */
+.time {
+  white-space: nowrap;
 }
 
+/* 점 아이콘: 글 사이에 끼워 넣고 세로 가운데 정렬 */
 .pointIcon {
+  display: inline-flex;
+  vertical-align: middle;
   height: 16px;
   width: 16px;
-  display: flex;
   align-items: center;
   justify-content: center;
   padding: 6.7px 1.3px;
@@ -130,8 +139,8 @@
 .infoTxt {
   text-align: center;
   color: var(--color-gray-900);
-  word-break: keep-all; /* 한글 단어 중간에서 끊지 않음 ("님이"가 갈라지지 않도록) */
-  overflow-wrap: anywhere; /* 띄어쓰기 없는 긴 닉네임은 폭 끝에서 끊어 줄바꿈 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 .btnContainer {
