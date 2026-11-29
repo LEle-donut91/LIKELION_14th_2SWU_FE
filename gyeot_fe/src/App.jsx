@@ -54,7 +54,6 @@ function App() {
     // 모바일 프레임
     <div className={styles.frame}>
       {/* 모바일 프레임 내부 app (실제 content) */}
-      <div className={styles.app}>
         <ErrorBoundary
           fallback={(error, reset) => (
             <ErrorFallback error={error} reset={reset} />
@@ -113,7 +112,6 @@ function App() {
             </Routes>
           </BrowserRouter>
         </ErrorBoundary>
-      </div>
     </div>
   );
 }
