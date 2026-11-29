@@ -32,7 +32,12 @@
   object-fit: cover;
 }
 
+/* 이름: 최대 너비를 넘으면 말줄임 (긴 닉네임에도 카드 배치 유지) */
 .userName {
+  max-width: 42px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--color-gray-700);
 }
 
