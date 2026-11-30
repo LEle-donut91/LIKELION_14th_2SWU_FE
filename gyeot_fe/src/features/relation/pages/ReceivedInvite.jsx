@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
-import DefaultToast from "@/shared/components/Toast/DefaultToast"; // 팀 공통 토스트
-import { useToast } from "@/shared/hooks/useToast";
+import Toast from "@/shared/components/Toast/Toast"; // 팀 공통 토스트 (Zustand)
+import { useToastStore } from "@/shared/stores/useToastStore";
 import InviteResult from "@/features/relation/components/InviteResult";
 import { DEFAULT_INVITE_MESSAGE } from "@/features/relation/constants/relation";
 import { useInvitationQuery } from "@/features/relation/hooks/queries/useInvitationQuery";
@@ -20,7 +20,7 @@ function ReceivedInvite() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token"); // 초대 링크 토큰 (초대 링크 진입·로그인 후 ?token=으로 전달됨)
-  const { toast, showToast, hideToast } = useToast(); // 실패 안내 토스트
+  const showToast = useToastStore((state) => state.showToast); // 실패 안내 토스트
 
   // 초대 정보 (GET /api/invitations/{token})
   const { data: invite, isError } = useInvitationQuery(token);
@@ -130,7 +130,7 @@ function ReceivedInvite() {
         <InviteResult status={invite.status} />
       )}
 
-      {toast && <DefaultToast key={toast.id} message={toast.message} onHide={hideToast} />}
+      <Toast />
     </div>
   );
 }

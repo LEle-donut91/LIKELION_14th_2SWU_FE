@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
-import DefaultToast from "@/shared/components/Toast/DefaultToast"; // 팀 공통 토스트
-import { useToast } from "@/shared/hooks/useToast";
+import Toast from "@/shared/components/Toast/Toast"; // 팀 공통 토스트 (Zustand)
+import { useToastStore } from "@/shared/stores/useToastStore";
 import ConfirmModal from "@/features/relation/components/ConfirmModal";
 import InviteResult from "@/features/relation/components/InviteResult"; // 대기 중이 아닐 때 결과 화면 (R-03과 공통)
 import { UNAVAILABLE_REASON } from "@/features/relation/services/invitationService";
@@ -43,7 +43,7 @@ function ReceivedGuardian() {
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token"); // 보호자 요청 링크 토큰 (초대 링크 진입·로그인 후 ?token=으로 전달됨)
   const [isFullModalOpen, setFullModalOpen] = useState(false); // 보호자 가득 참 모달 열림 여부
-  const { toast, showToast, hideToast } = useToast(); // 실패 안내 토스트
+  const showToast = useToastStore((state) => state.showToast); // 실패 안내 토스트
 
   // 요청 정보 + 수락 가능 여부 (GET /api/invitations/{token} — 별도 확인 API 없이 canAccept로 판단)
   const { data: invite, isError } = useInvitationQuery(token);
@@ -166,7 +166,7 @@ function ReceivedGuardian() {
         onConfirm={handleReject}
       />
 
-      {toast && <DefaultToast key={toast.id} message={toast.message} onHide={hideToast} />}
+      <Toast />
     </div>
   );
 }
