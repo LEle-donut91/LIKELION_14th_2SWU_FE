@@ -13,7 +13,6 @@ import Toast from "@/shared/components/Toast/Toast";
 import { useToastStore } from "@/shared/stores/useToastStore";
 import { getErrorCode, getErrorMessage } from "@/shared/utils/apiError";
 import {
-  MY_REQUEST_ROLE,
   SITUATION_NAVIGATION_PATH,
   SITUATION_NOT_FOUND_CODE,
 } from "@/features/situation/constants/situationConstants";
@@ -98,13 +97,9 @@ function SituationDetail() {
   const responseNeededRequestList = situation.responseNeededRequests;
   const sectionText = REQUEST_SECTION_TEXT[isOwner ? "owner" : "participant"];
 
-  // 정보 주인은 요청자 상세, 참여자는 내 역할(대상/담당)에 맞는 상세로 이동
-  const handleRequestClick = ({ id, myRole }) => {
-    const detailPath = isOwner
-      ? SITUATION_NAVIGATION_PATH.REQUEST_REQUESTER_DETAIL
-      : MY_REQUEST_ROLE[myRole]?.path;
-    if (!detailPath) return;
-    navigate(`${detailPath}/${id}`);
+  // 요청 상세는 요청자·대상자·담당자 모두 같은 화면 (/request/detail/요청 ID)
+  const handleRequestClick = ({ id }) => {
+    navigate(`${SITUATION_NAVIGATION_PATH.REQUEST_DETAIL}/${id}`);
   };
 
   const handleRequestCreateClick = () => {

@@ -10,9 +10,7 @@ export const SITUATION_NAVIGATION_PATH = {
   PAST_SITUATION_DETAIL: "/situation/past/detail", // N-04 지난 상황 상세
   SITUATION_LEAVE: "/situation/leave", // N-09 상황 나가기
   REQUEST_CREATE: "/request", // H-03-02 요청 작성 (뒤에 /상황 ID)
-  REQUEST_REQUESTER_DETAIL: "/request/requester", // H-03-01-A 요청 상세 - 요청자 (뒤에 /요청 ID)
-  REQUEST_TARGET_DETAIL: "/request/target", // H-03-01-B 요청 상세 - 대상자 (뒤에 /요청 ID)
-  REQUEST_ASSIGNEE_DETAIL: "/request/assignee", // H-03-01 요청 상세 - 담당자 (뒤에 /요청 ID)
+  REQUEST_DETAIL: "/request/detail", // H-03-01 요청 상세 (요청자·대상자·담당자 공통, 뒤에 /요청 ID)
 };
 
 // H-04 지난 상황 - 상단 탭 (전체 / 도와준 / 도움받은, F-22)
@@ -138,12 +136,12 @@ export const GUARDIAN_RELATIONSHIP_LABEL = "보호자";
 // 상황 상세 조회 실패 코드: 상황이 없거나 접근 불가 → 상황 목록으로 이동
 export const SITUATION_NOT_FOUND_CODE = "SITUATION_NOT_FOUND";
 
-// H-03-02 참여자뷰 - 이 요청에서 나의 역할 (요청 카드를 눌렀을 때 이동할 상세)
+// H-03-02 참여자뷰 - 이 요청에서 나의 역할 (요청 카드 표시 문구)
 // - TARGET   : 응답이 필요한 요청 (대상자)
 // - ASSIGNEE : 수락한 요청 (담당자)
 export const MY_REQUEST_ROLE = {
-  TARGET: { label: "내가 대상", path: SITUATION_NAVIGATION_PATH.REQUEST_TARGET_DETAIL },
-  ASSIGNEE: { label: "내가 담당", path: SITUATION_NAVIGATION_PATH.REQUEST_ASSIGNEE_DETAIL },
+  TARGET: { label: "내가 대상" },
+  ASSIGNEE: { label: "내가 담당" },
 };
 
 // 상황 참여 역할 (진행 중 상황 목록 items[].role)
