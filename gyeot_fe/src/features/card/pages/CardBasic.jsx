@@ -11,7 +11,7 @@
 import styles from "@/features/card/pages/CardBasic.module.css";
 
 // 일반 라이브러리
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 // Custom Hooks
 import { useToastStore } from "@/shared/stores/useToastStore";
@@ -33,6 +33,7 @@ import {
   formatShortDate,
   formatBirthDate,
   formatBloodType,
+  formatToastMessage,
   toBirthDateInput,
   toBirthDateValue,
   isBirthDateLengthValid,
@@ -89,7 +90,11 @@ function CardBasic() {
   const [isDeleteModalOpen, setDeleteModalOpen] = useState(false);
 
   // 토스트 (공통 스토어: 페이지를 이동해도 3초 동안 유지)
-  const showToast = useToastStore((state) => state.showToast);
+  const showStoreToast = useToastStore((state) => state.showToast);
+  const showToast = useCallback(
+    (message) => showStoreToast(formatToastMessage(message)),
+    [showStoreToast],
+  );
 
   // 기본 정보 조회·저장·삭제 (성공·실패 안내는 토스트로)
   // - basicInfo: { birthDate, bloodType } / 항목마다 { informationId, value, updatedAt } 또는 null

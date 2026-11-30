@@ -2,8 +2,8 @@
 
 import { useLocation, useNavigate } from "react-router-dom";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
-import DefaultToast from "@/shared/components/Toast/DefaultToast"; // 팀 공통 토스트
-import { useToast } from "@/shared/hooks/useToast";
+import Toast from "@/shared/components/Toast/Toast"; // 팀 공통 토스트 (Zustand)
+import { useToastStore } from "@/shared/stores/useToastStore";
 import { useReciprocalMutation } from "@/features/relation/hooks/mutations/useInvitationMutations";
 import iconCheckCircle from "@/shared/assets/icons/iconCheckCircle.svg";
 import styles from "./ReverseInvite.module.css";
@@ -23,7 +23,7 @@ function ReverseInvite() {
   const navigate = useNavigate();
   const { state } = useLocation(); // R-03에서 넘겨준 { inviterName, token }
   const inviterName = state?.inviterName ?? "";
-  const { toast, showToast, hideToast } = useToast(); // 실패 안내 토스트
+  const showToast = useToastStore((state) => state.showToast); // 실패 안내 토스트
 
   // 나의 사람으로 추가 (POST /api/invitations/{token}/reciprocal) → 관계 화면으로
   const { addReciprocal, isAdding } = useReciprocalMutation(state?.token, {
@@ -81,7 +81,7 @@ function ReverseInvite() {
         </div>
       </div>
 
-      {toast && <DefaultToast key={toast.id} message={toast.message} onHide={hideToast} />}
+      <Toast />
     </div>
   );
 }
