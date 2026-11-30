@@ -9,29 +9,6 @@ export const INVITE_STATUS = {
   EXPIRED: { label: "만료", type: "expired" },
 };
 
-// API 연결 전 임시 데이터 (빈 화면 확인 시 배열을 []로 변경)
-export const MOCK_RELATION = {
-  guardians: [
-    { id: 1, name: "서연", priority: 1 },
-    { id: 2, name: "지우", priority: 2 },
-    { id: 3, name: "영철", priority: 3 },
-  ],
-  myPeople: [
-    { id: 11, name: "민재", relation: "친구" },
-    { id: 12, name: "하은", relation: "이웃" },
-  ],
-  registeredMe: [
-    { id: 21, name: "도윤" },
-    { id: 22, name: "지호" },
-  ],
-  sentInvites: [
-    { id: 31, name: "수아", status: "PENDING", remainDays: 7 },
-    { id: 32, name: "현우", status: "ACCEPTED" },
-    { id: 33, name: "다온", status: "REJECTED" },
-    { id: 34, name: "유진", status: "EXPIRED" },
-  ],
-};
-
 // 관계 형태 빠른 선택 칩 (R-01)
 export const RELATION_TYPE_CHIPS = ["친구", "연인", "이웃"];
 
@@ -63,14 +40,4 @@ export const RECEIVED_INVITE_RESULT = {
     title: "이미 거절한 초대예요",
     description: "다시 연결하려면 보낸 분께 새 초대를 받아 주세요.",
   },
-};
-
-// 받은 초대 임시 데이터 (R-03)
-// status를 PENDING / CANCELED / EXPIRED / ACCEPTED / REJECTED 로 바꿔서 화면 확인
-export const MOCK_RECEIVED_INVITE = {
-  id: 1,
-  inviterName: "서연",
-  message: "함께 해요",
-  relationLabel: "나의 사람",
-  status: "PENDING",
 };

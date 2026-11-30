@@ -3,8 +3,8 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
-import DefaultToast from "@/shared/components/Toast/DefaultToast"; // 팀 공통 토스트
-import { useToast } from "@/shared/hooks/useToast";
+import Toast from "@/shared/components/Toast/Toast"; // 팀 공통 토스트 (Zustand)
+import { useToastStore } from "@/shared/stores/useToastStore";
 import SharedInfoCard from "@/features/relation/components/SharedInfoCard";
 import { SHARE_STATUS } from "@/features/relation/constants/sharedInfo";
 import { toSharedInfo } from "@/features/relation/services/sharedInfoService";
@@ -17,7 +17,7 @@ function AcquaintanceShared() {
   const navigate = useNavigate();
   const { state } = useLocation(); // R-02에서 넘겨준 { id, userId, name }
   const name = state?.name ?? "";
-  const { toast, showToast, hideToast } = useToast(); // 성공·실패 안내 토스트
+  const showToast = useToastStore((state) => state.showToast); // 성공·실패 안내 토스트
 
   // 주소로 바로 들어와서 누구인지 모르면 관계 화면으로
   useEffect(() => {
@@ -103,7 +103,7 @@ function AcquaintanceShared() {
         </section>
       </div>
 
-      {toast && <DefaultToast key={toast.id} message={toast.message} onHide={hideToast} />}
+      <Toast />
     </div>
   );
 }

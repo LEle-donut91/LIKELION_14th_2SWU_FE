@@ -5,8 +5,8 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
 import SignupForm from "@/features/relation/components/SignupForm";
 import LoginForm from "@/features/relation/components/LoginForm";
-import DefaultToast from "@/shared/components/Toast/DefaultToast"; // 팀 공통 토스트
-import { useToast } from "@/shared/hooks/useToast";
+import Toast from "@/shared/components/Toast/Toast"; // 팀 공통 토스트 (Zustand)
+import { useToastStore } from "@/shared/stores/useToastStore";
 import { useLoginMutation, useSignupMutation } from "@/features/relation/hooks/mutations/useAuthMutations";
 import { useInvitationQuery } from "@/features/relation/hooks/queries/useInvitationQuery";
 import { INVITATION_TYPE } from "@/features/relation/services/invitationService";
@@ -17,7 +17,7 @@ function Start() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [step, setStep] = useState("start"); // "start" 시작 화면 / "signup" 회원가입 / "login" 로그인
-  const { toast, showToast, hideToast } = useToast(); // 실패·안내 토스트
+  const showToast = useToastStore((state) => state.showToast); // 실패·안내 토스트
 
   // 초대 링크로 들어왔는지 (예: /?invite=토큰) — 로그인 안 한 상태로 초대 링크를 열면 여기로 옴
   const inviteToken = searchParams.get("invite");
@@ -51,7 +51,7 @@ function Start() {
   });
 
   // 토스트 (모든 화면 공통)
-  const toastElement = toast && <DefaultToast key={toast.id} message={toast.message} onHide={hideToast} />;
+  const toastElement = <Toast />; // 모든 화면 공통
 
   /* ===== 회원가입 화면 ===== */
   if (step === "signup") {

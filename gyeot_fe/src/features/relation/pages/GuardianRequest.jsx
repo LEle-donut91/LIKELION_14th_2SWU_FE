@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
-import DefaultToast from "@/shared/components/Toast/DefaultToast"; // 팀 공통 토스트
-import { useToast } from "@/shared/hooks/useToast";
+import Toast from "@/shared/components/Toast/Toast"; // 팀 공통 토스트 (Zustand)
+import { useToastStore } from "@/shared/stores/useToastStore";
 import { DEFAULT_INVITE_MESSAGE, MAX_GUARDIANS } from "@/features/relation/constants/relation";
 import { INVITATION_TYPE } from "@/features/relation/services/invitationService";
 import { useRelationshipsQuery } from "@/features/relation/hooks/queries/useRelationshipsQuery";
@@ -19,7 +19,7 @@ const shieldMask = { maskImage: `url("${iconShield}")`, WebkitMaskImage: `url("$
 
 function GuardianRequest() {
   const navigate = useNavigate();
-  const { toast, showToast, hideToast } = useToast(); // 실패 안내 토스트
+  const showToast = useToastStore((state) => state.showToast); // 실패 안내 토스트
 
   // 보호자가 이미 3명인지 (관계 목록의 보호자 수로 판단)
   const { data, isLoading } = useRelationshipsQuery();
@@ -158,7 +158,7 @@ function GuardianRequest() {
         </button>
       </div>
 
-      {toast && <DefaultToast key={toast.id} message={toast.message} onHide={hideToast} />}
+      <Toast />
     </div>
   );
 }

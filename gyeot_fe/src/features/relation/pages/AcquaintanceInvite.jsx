@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
 import ConfirmModal from "@/features/relation/components/ConfirmModal";
-import DefaultToast from "@/shared/components/Toast/DefaultToast"; // 팀 공통 토스트
-import { useToast } from "@/shared/hooks/useToast";
+import Toast from "@/shared/components/Toast/Toast"; // 팀 공통 토스트 (Zustand)
+import { useToastStore } from "@/shared/stores/useToastStore";
 import { INVITATION_TYPE } from "@/features/relation/services/invitationService";
 import {
   useCancelInvitationMutation,
@@ -27,7 +27,7 @@ function AcquaintanceInvite() {
   const [relationType, setRelationType] = useState(""); // 관계 형태 (personalLabel로 전송)
   const [invitation, setInvitation] = useState(null); // 만들어진 초대 { invitationId, invitationUrl } (있으면 링크 화면)
   const [isCancelOpen, setCancelOpen] = useState(false); // 초대 취소 모달 열림 여부
-  const { toast, showToast, hideToast } = useToast(); // 실패 안내 토스트
+  const showToast = useToastStore((state) => state.showToast); // 실패 안내 토스트
 
   const inviteLink = invitation?.invitationUrl ?? ""; // 공유할 초대 링크
   const shareText = `${message}\n${inviteLink}`; // 공유할 문구 (멘트 + 링크)
@@ -211,7 +211,7 @@ function AcquaintanceInvite() {
         onConfirm={handleCancelConfirm}
       />
 
-      {toast && <DefaultToast key={toast.id} message={toast.message} onHide={hideToast} />}
+      <Toast />
     </div>
   );
 }

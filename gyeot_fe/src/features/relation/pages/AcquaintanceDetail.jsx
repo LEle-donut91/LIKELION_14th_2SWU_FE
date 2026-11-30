@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
-import DefaultToast from "@/shared/components/Toast/DefaultToast"; // 팀 공통 토스트
-import { useToast } from "@/shared/hooks/useToast";
+import Toast from "@/shared/components/Toast/Toast"; // 팀 공통 토스트 (Zustand)
+import { useToastStore } from "@/shared/stores/useToastStore";
 import ReleaseSheet from "@/features/relation/components/ReleaseSheet"; // N-08 관계 해제 확인
 import { useRelationshipsQuery } from "@/features/relation/hooks/queries/useRelationshipsQuery";
 import { useReleaseRelationshipMutation } from "@/features/relation/hooks/mutations/useReleaseRelationshipMutation";
@@ -46,7 +46,7 @@ function DetailContent({ person }) {
   const [label, setLabel] = useState(person.label); // 관계 형태 (나만 보이는 라벨)
   const labelInputRef = useRef(null);
   const [isReleaseOpen, setReleaseOpen] = useState(false); // 관계 해제 확인 시트(N-08) 열림 여부
-  const { toast, showToast, hideToast } = useToast(); // 실패 안내 토스트
+  const showToast = useToastStore((state) => state.showToast); // 실패 안내 토스트
 
   // 관계 해제 (DELETE /api/relationships/{relationshipId}) → 성공하면 관계 화면으로
   const { release, isReleasing } = useReleaseRelationshipMutation({
@@ -155,7 +155,7 @@ function DetailContent({ person }) {
         onConfirm={handleRelease}
       />
 
-      {toast && <DefaultToast key={toast.id} message={toast.message} onHide={hideToast} />}
+      <Toast />
     </>
   );
 }
