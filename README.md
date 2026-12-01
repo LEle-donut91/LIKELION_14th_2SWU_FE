@@ -2,6 +2,10 @@
 
 > 멋쟁이사자처럼 대학 14기 슈멋사 프로젝트 · 2팀 **2SWU 이슈** FE Repository
 
+<p align="center">
+<img alt="곁 서비스 소개 이미지" src="https://github.com/user-attachments/assets/dc5f681c-491b-4460-9627-e8d66762a599">
+</p>
+
 법적 가족은 아니어도, 친구 · 연인 · 이웃 등 서로를 의지하는 사람들이
 필요한 정보와 자신의 뜻을 공유하고 아플 때의 도움을 함께 준비하는 **생활 안전망 서비스**입니다.
 
