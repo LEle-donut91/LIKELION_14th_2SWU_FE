@@ -146,7 +146,7 @@ src/
 │   ├── assets/              # 이미지, 아이콘 파일 등 정적 리소스
 │   ├── components/          # Button, Modal 등 공유 UI
 │   ├── constants/           # 공통 상수
-│   ├── store/               # 공통 클라이언트 상태
+│   ├── stores/              # 공통 클라이언트 상태
 │   └── utils/               # 공통 유틸 함수
 │
 ├── App.jsx                  # 최상위 컴포넌트 및 페이지 라우팅 관리
