@@ -23,7 +23,6 @@ function PastSituationDetail() {
   const showToast = useToastStore((state) => state.showToast);
 
   // 지난 상황 ID: H-04 · S-00에서 ?situationId= 로 전달 (이동 state의 situationId도 허용)
-  // 목업 확인용: situationId=13 (정보 주인), situationId=11 (참여자)
   const situationId =
     searchParams.get("situationId") ?? location.state?.situationId ?? null;
   const pastSituationQuery = usePastSituationDetailQuery(situationId);

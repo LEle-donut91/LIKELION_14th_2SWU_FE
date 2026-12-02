@@ -16,7 +16,6 @@ import {
   SITUATION_NAVIGATION_PATH,
   SITUATION_NOT_FOUND_CODE,
 } from "@/features/situation/constants/situationConstants";
-import { SITUATION_MOCK_SCENARIO } from "@/features/situation/api/situationApi";
 import { useSituationDetailQuery } from "@/features/situation/hooks/queries/useSituationDetailQuery";
 import { useSituationParticipantsQuery } from "@/features/situation/hooks/queries/useSituationParticipantsQuery";
 
@@ -42,18 +41,10 @@ function SituationDetail() {
   const showToast = useToastStore((state) => state.showToast);
 
   // 상황 ID: 주소의 ?situationId= (S-00) 또는 이동 state의 situationId (H-00 홈)
-  // 목업 확인용: situationId=1 (정보 주인), situationId=21 (참여자)
-  // - &state=empty       : 요청이 하나도 없는 경우
-  // - &state=no-accepted : 응답 대기 요청만 있는 경우 (참여자 뷰 '수락한 요청' 빈 상태)
   const situationId =
     searchParams.get("situationId") ?? location.state?.situationId ?? null;
-  const mockScenario = Object.values(SITUATION_MOCK_SCENARIO).includes(
-    searchParams.get("state"),
-  )
-    ? searchParams.get("state")
-    : undefined;
 
-  const detailQuery = useSituationDetailQuery(situationId, { mockScenario });
+  const detailQuery = useSituationDetailQuery(situationId);
   const participantsQuery = useSituationParticipantsQuery(situationId);
 
   // 상황 ID가 없으면 상황 목록으로

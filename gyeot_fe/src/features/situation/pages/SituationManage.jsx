@@ -17,7 +17,6 @@ import {
   SITUATION_NAVIGATION_PATH,
   SITUATION_NOT_FOUND_CODE,
 } from "@/features/situation/constants/situationConstants";
-import { SITUATION_MOCK_SCENARIO } from "@/features/situation/api/situationApi";
 import { useSituationDetailQuery } from "@/features/situation/hooks/queries/useSituationDetailQuery";
 import { useSituationParticipantsQuery } from "@/features/situation/hooks/queries/useSituationParticipantsQuery";
 import { useInviteCandidatesQuery } from "@/features/situation/hooks/queries/useInviteCandidatesQuery";
@@ -31,18 +30,10 @@ function SituationManage() {
   const showToast = useToastStore((state) => state.showToast);
 
   // 상황 ID: H-03 상황 상세의 '…'에서 ?situationId= 로 전달
-  // 목업 확인용: situationId=1 (정보 주인), situationId=21 (참여자),
-  //              &state=empty (정보 주인 말고 참여자가 모두 나간 경우)
   const situationId = searchParams.get("situationId");
-  const mockScenario =
-    searchParams.get("state") === SITUATION_MOCK_SCENARIO.EMPTY
-      ? SITUATION_MOCK_SCENARIO.EMPTY
-      : undefined;
 
   const detailQuery = useSituationDetailQuery(situationId);
-  const participantsQuery = useSituationParticipantsQuery(situationId, {
-    mockScenario,
-  });
+  const participantsQuery = useSituationParticipantsQuery(situationId);
   const isOwner = detailQuery.data?.isOwner ?? false;
   // 참여자 추가 시트 지인 목록은 정보 주인만 필요
   const inviteCandidatesQuery = useInviteCandidatesQuery({

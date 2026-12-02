@@ -1,6 +1,6 @@
 // S-00 상황 목록 (진행 중 · 지난)
 import { useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import styles from "@/features/situation/pages/Situation.module.css";
 import MainHeader from "@/shared/components/main-header/MainHeader";
 import BottomNav from "@/shared/components/BottomNav/BottomNav";
@@ -18,23 +18,16 @@ import {
 } from "@/features/situation/constants/situationConstants";
 import { useMySituationsQuery } from "@/features/situation/hooks/queries/useMySituationsQuery";
 import { usePastSituationsQuery } from "@/features/situation/hooks/queries/usePastSituationsQuery";
-import { SITUATION_MOCK_SCENARIO } from "@/features/situation/api/situationApi";
 
 function Situation() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
 
   const showToast = useToastStore((state) => state.showToast);
 
-  // 빈 상태(S-00-2) 확인용: /situation?state=empty (목업 사용 중일 때만 적용)
-  const mockScenario =
-    searchParams.get("state") === "empty" ? SITUATION_MOCK_SCENARIO.EMPTY : undefined;
-
-  const mySituationsQuery = useMySituationsQuery({ mockScenario });
+  const mySituationsQuery = useMySituationsQuery();
   const pastSituationsQuery = usePastSituationsQuery({
     page: 0,
     size: PAST_SITUATION_PREVIEW_SIZE,
-    mockScenario,
   });
 
   const mySituations = mySituationsQuery.data?.mySituations ?? [];

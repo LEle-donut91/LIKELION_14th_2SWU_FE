@@ -6,11 +6,11 @@ import { SITUATION_LIST_PAGE_SIZE } from "@/features/situation/constants/situati
 
 // H-04 지난 상황 전체 목록 (탭 · 사람별 보기 조건에 맞는 상황)
 // - 목록을 모두 보여줘야 하므로 다음 페이지가 있는 동안 이어서 조회
-// - params: { filter, personId, mockScenario }
+// - params: { filter, personId }
 // → data: { pastSituations, hasNext }
-export const useAllPastSituationsQuery = ({ filter, personId, mockScenario } = {}) =>
+export const useAllPastSituationsQuery = ({ filter, personId } = {}) =>
   useQuery({
-    queryKey: SITUATION_QUERY_KEYS.pastList({ filter, personId, mockScenario, all: true }),
+    queryKey: SITUATION_QUERY_KEYS.pastList({ filter, personId, all: true }),
     queryFn: async () => {
       const items = [];
       let page = 0;
@@ -21,7 +21,6 @@ export const useAllPastSituationsQuery = ({ filter, personId, mockScenario } = {
           size: SITUATION_LIST_PAGE_SIZE,
           filter,
           personId: personId ?? undefined,
-          mockScenario,
         });
         items.push(...(response.data?.items ?? []));
         hasNext = response.data?.hasNext ?? false;
