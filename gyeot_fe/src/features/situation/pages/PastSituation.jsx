@@ -1,6 +1,6 @@
 // H-04 지난 상황
 import { useEffect, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import styles from "@/features/situation/pages/PastSituation.module.css";
 import SubpageHeader from "@/shared/components/subpage-header/SubpageHeader"; // 팀 공통 서브 헤더
 import SelectSection from "@/shared/components/SelectSection/SelectSection";
@@ -18,20 +18,14 @@ import {
   PAST_SITUATION_DEFAULT_FILTER,
   SITUATION_NAVIGATION_PATH,
 } from "@/features/situation/constants/situationConstants";
-import { SITUATION_MOCK_SCENARIO } from "@/features/situation/api/situationApi";
 import { useAllPastSituationsQuery } from "@/features/situation/hooks/queries/useAllPastSituationsQuery";
 import { usePastSituationsQuery } from "@/features/situation/hooks/queries/usePastSituationsQuery";
 import { usePastSituationPeopleQuery } from "@/features/situation/hooks/queries/usePastSituationPeopleQuery";
 
 function PastSituation() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
 
   const showToast = useToastStore((state) => state.showToast);
-
-  // 빈 상태 확인용: ?state=empty (종료된 상황이 없는 경우, 목업 사용 중일 때만 적용)
-  const mockScenario =
-    searchParams.get("state") === "empty" ? SITUATION_MOCK_SCENARIO.EMPTY : undefined;
 
   const [selectedTabKey, setSelectedTabKey] = useState(PAST_SITUATION_DEFAULT_FILTER);
   // 선택한 사람 { id(userId), name } — 탭을 바꿔 목록에서 빠져도 이름을 유지하려고 객체로 저장
@@ -43,17 +37,14 @@ function PastSituation() {
   const pastSituationsQuery = useAllPastSituationsQuery({
     filter: selectedTabKey,
     personId: selectedPersonId,
-    mockScenario,
   });
   const peopleQuery = usePastSituationPeopleQuery({
     filter: selectedTabKey,
-    mockScenario,
   });
   // 종료된 상황이 하나라도 있는지 (탭 · 사람 조건과 상관없이 1건만 확인)
   const anyPastSituationQuery = usePastSituationsQuery({
     page: 0,
     size: 1,
-    mockScenario,
   });
 
   const pastSituationList = pastSituationsQuery.data?.pastSituations ?? [];
