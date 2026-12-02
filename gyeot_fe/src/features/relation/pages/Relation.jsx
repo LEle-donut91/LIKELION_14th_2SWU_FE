@@ -49,7 +49,7 @@ function Relation() {
 
       {/* 관계 목록을 불러오는 동안은 빈 화면 안내가 깜빡이지 않도록 숨김 */}
       {!isLoading && (
-        <>
+        <div className={styles.content}> {/* 헤더를 뺀 본문만 좌우 여백 16 (헤더는 MainHeader 자체 여백 사용) */}
           {/* 서로의 보호자 */}
           <RelationSection title="서로의 보호자" hint={`최대 ${MAX_GUARDIANS}명`}>
             {guardians.length === 0 ? (
@@ -134,7 +134,7 @@ function Relation() {
             </Card>
           </RelationSection>
         )}
-        </>
+        </div>
       )}
 
       <BottomNav /> {/* 하단 탭 */}
